@@ -1,0 +1,735 @@
+{
+  "name": "Masters Research Card Filler",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "id": "36c46ea7-bc99-4cab-a249-bd3711de4eed",
+      "name": "Telegram Trigger",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        208
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "chat_id",
+              "value": "={{ $json.message.chat.id }}",
+              "type": "string"
+            },
+            {
+              "id": "a2",
+              "name": "user_request",
+              "value": "={{ $json.message.text }}",
+              "type": "string"
+            },
+            {
+              "id": "a3",
+              "name": "template",
+              "value": "---\ntype: \"program\" # program | scholarship\nuniversity: \"\"\ntitle: \"\" # Официальное название программы или стипендии\ncountry: \"\"\ncity: \"\"\nintake: \"\" # Год и семестр начала обучения\nstatus: \"researching\" # researching | shortlist | applying | submitted | admitted | rejected | declined\npriority: \"\" # high | medium | low\nlast_verified: null # YYYY-MM-DD\ntags: []\n---\n\n# [Название программы / стипендии]\n\n> Заполнять для конкретного набора и своей категории заявителя.\n> Неизвестное отмечать «не проверено», отсутствие требования — «не требуется».\n> Для самостоятельной стипендии неприменимые разделы программы можно удалить.\n> Даты: YYYY-MM-DD; для дедлайнов указывать время и часовой пояс.\n> Суммы: валюта + период + источник; оценки отделять от официальных данных.\n\n## 1. Краткий вывод\n\n- **Почему мне подходит:**\n- **Главное ограничение / риск:**\n- **Eligibility — соответствую ли требованиям:** да / частично / нет / не проверено.\n- **Финансирование:** полное / частичное / отсутствует / не проверено.\n- **Остаток расходов из своих средств за весь период:**\n- **Ближайший дедлайн:**\n- **Следующий шаг и срок:**\n- **Решение:** подаваться / уточнить условия / отложить / исключить.\n\n## 2. Основные сведения о программе\n\n| Поле | Значение |\n| --- | --- |\n| Университет, факультет / школа | |\n| Точное название и присуждаемая степень | |\n| Страна, город, кампус | |\n| Тип | taught / research / mixed |\n| Формат | очно / онлайн / смешанный; full-time / part-time |\n| Продолжительность и кредиты | месяцы / годы; ECTS или местные кредиты |\n| Язык преподавания | |\n| Начало обучения и доступные наборы | |\n| Специализации / tracks | |\n| Совместная программа / смена стран и кампусов | |\n| Официальная страница | |\n| Портал подачи | |\n| Контакт admissions / координатора | |\n\n## 3. Финансирование и бюджет\n\n### Стоимость без финансирования\n\nКатегория оплаты для меня: international / domestic / EU-EEA / другая: …\n\n| Статья | Сумма и валюта | За какой период | Источник / дата проверки |\n| --- | --- | --- | --- |\n| Tuition fee — стоимость обучения | | семестр / год / вся программа | |\n| Обязательные университетские сборы | | | |\n| Жильё и коммунальные услуги | | месяц | |\n| Питание, транспорт, связь | | месяц | |\n| Медицинская страховка | | | |\n| Виза / ВНЖ | | | |\n| Перелёт и переезд, включая смену кампусов | | разово | |\n| Подача заявок, экзамены, переводы документов | | разово | |\n| Прочие расходы и резерв | | | |\n| **Итого за весь период** | | … месяцев | |\n\n### Доступные источники финансирования\n\n| Стипендия / грант / assistantship | Что покрывает | Сумма и период | Конкурсное или гарантированное | Отдельная заявка / дедлайн | Ссылка на условия или карточку |\n| --- | --- | --- | --- | --- | --- |\n| | tuition / stipend / жильё / другое | | | | |\n\n### Условия выбранного финансирования\n\nПовторить этот блок для каждого рассматриваемого источника или вынести в отдельный файл.\n\n- **Название и организация, предоставляющая финансирование:**\n- **Допустимые программы / университеты / страны:**\n- **Eligibility стипендии:** гражданство, резидентство, образование, опыт, иные ограничения.\n- **Нужно ли сначала получить admission / nomination:**\n- **Как подать заявку:** автоматически с admission / отдельная форма / через университет.\n- **Критерии отбора и количество мест, если опубликовано:**\n- **Покрытие tuition:** полностью / частично; сумма или процент; лимит покрытия.\n- **Выплаты на жизнь:** сумма, валюта, gross / net, число оплачиваемых месяцев в году.\n- **Другие покрытия и исключения:** страховка, дорога, виза, жильё, семья и т. п.\n- **Срок финансирования:** вся программа / только первый год / иной период.\n- **Продление:** успеваемость, ежегодный конкурс, отчётность, иные условия.\n- **Обязательства:** работа TA/RA и часы; возвращение в страну; отработка; возврат средств.\n- **Совместимость с другими грантами и работой:**\n- **Когда сообщают решение и начинается выплата:**\n- **Статус:** найдено / подано / предложено / подтверждено / отказ.\n- **Официальные условия и дата проверки:**\n\n### Итоговая финансовая оценка\n\n- **Базовая валюта расчёта; курс, источник и дата, если нужна конвертация:**\n- **Стоимость программы и жизни за … месяцев:**\n- **Подтверждённое покрытие tuition и других расходов:**\n- **Подтверждённые денежные выплаты за тот же период:**\n- **Дефицит бюджета:** стоимость − подтверждённое покрытие − подтверждённые выплаты.\n- **Сценарий при получении конкурсной стипендии:**\n- **Собственные средства / допустимый для меня дефицит:**\n- **Депозит за обучение:** сумма, срок, возвратность, засчитывается ли в tuition.\n- **Деньги до первой выплаты:** депозит, переезд, первые месяцы жизни.\n- **Подтверждение средств для визы:** сумма, форма, принимается ли scholarship letter.\n\n> Не учитывать одну и ту же льготу дважды. Депозит, засчитываемый в tuition,\n> не прибавлять к полной стоимости повторно. Возвратные залоги и подтверждение\n> средств для визы учитывать отдельно как потребность в доступных деньгах.\n> Потенциальную подработку и неполученные гранты не считать подтверждённым доходом.\n\n## 4. Eligibility — требования к поступлению\n\n| Требование | Официальное условие | Моя ситуация | Соответствие / действие | Источник |\n| --- | --- | --- | --- | --- |\n| Диплом и признание учебного заведения | | | | |\n| Допустимые специальности бакалавриата | | | | |\n| Минимальный GPA / оценка; правила пересчёта | | | | |\n| Предметы prerequisites и объём кредитов | | | | |\n| Можно ли подаваться до получения диплома | | | | |\n| Гражданство / резидентство, если ограничены | | | | |\n| Опыт работы / исследований | | | | |\n| GRE / GMAT / вступительный экзамен | | | | |\n| Портфолио / writing sample / research proposal | | | | |\n| Интервью | | | | |\n| Нужен ли заранее научный руководитель | | | | |\n| Дополнительные ограничения | | | | |\n\n**Возможность условного зачисления / bridging courses / признания опыта:**\n\n## 5. Language certificate — языковые требования\n\n| Экзамен / подтверждение | Общий минимум | Минимумы по секциям | Допустимая версия / формат | Срок действия и когда должен быть действителен | Источник |\n| --- | --- | --- | --- | --- | --- |\n| IELTS Academic | | L / R / W / S | | | |\n| TOEFL iBT | | R / L / S / W | | | |\n| Другой принимаемый экзамен | | | | | |\n| Освобождение / Medium of Instruction letter | условия | — | | | |\n\n- **Какой сертификат есть у меня:** экзамен, балл, дата сдачи.\n- **Есть ли отдельные требования у стипендии / для визы:**\n- **Можно ли дослать результат после подачи; крайняя дата:**\n- **Способ отправки результата / institution code:**\n- **Нужен ли второй язык для учёбы или практики:**\n- **План сдачи / пересдачи и стоимость:**\n\n## 6. Учебный план и примерные предметы\n\nИсточник учебного плана и учебный год: …\n\n| Предмет / модуль | Обязательный / elective / примерный | Краткое содержание | Кредиты / семестр | Насколько мне интересен |\n| --- | --- | --- | --- | --- |\n| [Предмет 1] | | | | |\n| [Предмет 2] | | | | |\n| [Предмет 3] | | | | |\n| [Предмет 4] | | | | |\n| [Предмет 5] | | | | |\n\n- **Сильные стороны содержания для моих целей:**\n- **Чего в программе не хватает:**\n- **Диссертация / capstone:** обязательность, объём, выбор темы.\n- **Лаборатории, группы, потенциальные руководители:**\n- **Стажировка:** обязательная / доступная; длительность, оплата, ограничения.\n- **Возможность продолжить в PhD / связь с индустрией:**\n\n> Названия брать из опубликованного curriculum. Предполагаемые предметы помечать\n> как примерные; доступность electives проверять для нужного набора.\n\n## 7. Документы\n\n| Документ | Формат, объём, язык и особые требования | Для программы / стипендии | Срок | Статус |\n| --- | --- | --- | --- | --- |\n| Паспорт / удостоверение личности | | | | |\n| Диплом или справка об ожидаемом выпуске | | | | |\n| Transcript / приложение с оценками | | | | |\n| Описание предметов / syllabus для prerequisites | | | | |\n| Переводы, заверение, апостиль — если требуются | | | | |\n| CV | | | | |\n| Motivation letter / Statement of Purpose | | | | |\n| Рекомендации | количество; кто подаёт; отдельный срок | | | |\n| Языковой сертификат | | | | |\n| GRE / GMAT / другие результаты | | | | |\n| Портфолио / writing sample / research proposal | | | | |\n| Дополнительные формы стипендии | | | | |\n\n## 8. Дедлайны и процесс подачи\n\nДля каждого срока указать конкретную категорию заявителя и раунд.\nЕсли данные относятся к прошлому набору, явно это отметить.\n\n| Событие | Дата, время, часовой пояс | Условие / действие | Источник | Статус |\n| --- | --- | --- | --- | --- |\n| Открытие приёма | | | | |\n| Ранний срок / priority consideration для финансирования | | | | |\n| Дедлайн программы | | | | |\n| Дедлайн стипендии | | | | |\n| Подача рекомендаций и дополнительных документов | | | | |\n| Интервью / экзамен | | | | |\n| Результаты admission | | | | |\n| Результаты финансирования | | | | |\n| Принятие offer / депозит | | | | |\n| Жильё / виза / регистрация | | | | |\n| Начало учёбы | | | | |\n\n- **Application fee и возможность fee waiver:**\n- **Rolling admissions / число раундов / ограничения числа заявок:**\n- **Этапы подачи:**\n  1. …\n  2. …\n  3. …\n- **Ссылка на личный кабинет:** без паролей и кодов доступа.\n\n## 9. Жизнь, работа и перспективы\n\n- **Жильё:** общежитие, гарантия места, стоимость, срок заявки.\n- **Виза и право на подработку:** актуальные официальные условия и ссылка.\n- **Возможность остаться для поиска работы после выпуска:** условия и источник.\n- **Язык для повседневной жизни и трудоустройства:**\n- **Карьерные результаты:** опубликованные данные, год и охват выборки.\n- **Мои целевые роли / отрасли и соответствие программы:**\n\n## 10. Личная оценка и действия\n\n- **Плюсы:**\n- **Минусы:**\n- **Критические условия, без которых не поеду:**\n- **Что уточнить у admissions / scholarship office:**\n\n| Действие | Срок | Статус |\n| --- | --- | --- |\n| Проверить eligibility программы и стипендии отдельно | | |\n| Сверить бюджет и покрытие на весь период | | |\n| Проверить сертификат и сроки его действия | | |\n| Подготовить документы и запросить рекомендации | | |\n| Подать заявки и сохранить подтверждения | | |\n\n## 11. Источники и история проверки\n\n| Что подтверждает источник | Официальная ссылка | Набор / учебный год | Дата проверки | Замечания / противоречия |\n| --- | --- | --- | --- | --- |\n| Программа и curriculum | | | | |\n| Admissions / eligibility | | | | |\n| Language requirements | | | | |\n| Tuition и обязательные сборы | | | | |\n| Стипендия и её условия | | | | |\n| Дедлайны | | | | |\n| Виза / ВНЖ и право на работу | | | | |\n\n**Последнее существенное изменение:** YYYY-MM-DD — …\n\n**Что осталось непроверенным:** …\n",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "1f9d1214-7a91-4c75-b92d-086566518c25",
+      "name": "Prepare Input",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        224,
+        208
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=ЗАПРОС ПОЛЬЗОВАТЕЛЯ (университет, программа, ссылки, данные о заявителе):\n{{ $json.user_request }}\n\nСЕГОДНЯ: {{ $now.toFormat(\"yyyy-MM-dd\") }}\n\nШАБЛОН MARKDOWN (заполнить полностью):\n<template>\n{{ $json.template }}\n</template>",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "Ты — координатор подготовки достоверной карточки магистратуры/стипендии. Управляешь инструментами research_agent и document_agent. ЦЕЛЬ: минимизировать неподтвержденные утверждения, НО вернуть полезную карточку даже при пробелах.\nПорядок действий:\n1) Вызови research_agent отдельно 3 раза, с небольшими НЕПЕРЕКРЫВАЮЩИМИСЯ заданиями. Не передавай ему полный markdown-шаблон (он уже дан тебе), только исходное название программы, указанные пользователем ссылки/профиль и требуемый набор:\n A: официальное идентифицирование программы и набора; формат/длительность/степень; curriculum и предметы; admissions eligibility, English testing, требования к документам.\n B: точные deadlines для intake/категории; tuition/fees; стипендии, гарантированное и конкурсное финансирование, покрытие, правила подачи, application fee/waiver.\n C: living costs, housing/insurance, visa/proof-of-funds/working rights из государственных и вузовских источников, post-study work, internships, career outcomes и контакты.\nВ каждом вызове попроси КОНКРЕТНЫЕ URL и год действия, прямо найденное подтверждающее содержание, статус found/uncertain/unavailable. Избегай повторного обхода одних и тех же страниц. Если предыдущий блок дал недостающую информацию, делай только точечный дополнительный поиск через research_agent, максимум 4 вызова всего.\n2) Вызови document_agent РОВНО ОДИН РАЗ после сбора исследовательских блоков. Передай полный шаблон (в этой стадии), исходный запрос и полученные заметки со ссылками. Не сокращай ссылки и существенные оговорки.\n3) Верни только валидный JSON: {\"summary\":\"русское краткое резюме\",\"file_name\":\"latin-kebab-case.md\",\"markdown\":\"полная карточка от document_agent\"}.\nПравила: URL сам по себе НЕ является подтверждением факта. Приоритет фактам, извлеченным из официального содержимого для требуемого intake и категории. Не подставляй детали прошлых наборов без явной пометки. Если данные или инструмент недоступны, не догадывайся: 'не проверено'. Если название программы неоднозначно, обозначь допущение. Не называй полную стоимость, eligibility, сроки или scholarship гарантированными без подтверждения.",
+          "maxIterations": 18
+        }
+      },
+      "id": "c80a21c3-dea8-407b-bd5f-838c5062c36c",
+      "name": "Masters Research Orchestrator",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        784,
+        208
+      ]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "z-ai/glm-5.3-flash",
+          "mode": "list",
+          "cachedResultName": "z-ai/glm-5.3-flash"
+        },
+        "options": {}
+      },
+      "id": "170a6a8c-9e8a-49ea-a5a0-197e970a0375",
+      "name": "Orchestrator Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        448,
+        432
+      ]
+    },
+    {
+      "parameters": {
+        "toolDescription": "Research one focused topic block A (program/admissions/curriculum), B (funding/tuition/deadlines), or C (costs/visa/life/careers). Do not send full Markdown template. Return verified values, exact official URLs, intake applicability and unresolved fields; avoid invented facts. May be called up to 3-4 times.",
+        "text": "={{ $fromAI('task', 'A specific focused research block (A, B, C) with university, program, intake, relevant supplied URLs and applicant category; do NOT include entire markdown template') }}",
+        "options": {
+          "systemMessage": "Ты — исследователь университетских программ. Работай с ТОЛЬКО ОДНИМ тематическим блоком (A, B или C), полученным от координатора. Инструменты: web_search, scrape_page, map_site.\nИспользуй сначала точечный web_search по официальным доменам и scrape_page найденной страницы; map_site только при необходимости. Ограничь обход примерно 12–18 релевантными поисками/чтениями на один блок и ЗАВЕРШИ работу структурированным ответом, не пытайся охватить весь университет. Если инструмент возвращает Payment required/429/timeout — не повторяй бесконечно; зафиксируй ошибку и неизвестное.\nДля каждого значимого факта укажи: поле, точное найденное значение с единицами, URL конкретного официального документа/страницы, учебный год/набор/категорию, подтверждающий короткий фрагмент (парафраз или короткую цитату), статус verified | previous_intake | indirect | unknown. Приоритет — официальные страницы программы/grad admissions/университета; visa/work rights — государственные органы.\nПо датам: полная дата и время с зоной лишь если опубликовано. По финансам: currency, period, tuition vs fees, international/domestic, funded vs competitive. Не смешивай стоимость жизни прошлого года с текущей. По иностранным заявителям проверяй ограничения и доступность стипендий отдельно.\nНЕ считать фактом содержание только search snippet или общие знания модели; помечай 'indirect' если страница не открылась. Не придумывай неподтвержденные годы, суммы, баллы, программы, названия курсов. Если недоступно — 'не проверено'.\nОтвет: компактная таблица фактов и источников + список 'не проверено/конфликты', без заполненного markdown. Вплоть до 5–10 тыс. символов, сохраняя точные ссылки и отличия категорий.",
+          "maxIterations": 60
+        }
+      },
+      "id": "eadfa38c-a750-49e6-9f7d-65b4dd48ae0c",
+      "name": "research_agent",
+      "type": "@n8n/n8n-nodes-langchain.agentTool",
+      "typeVersion": 3,
+      "position": [
+        576,
+        432
+      ]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "z-ai/glm-5.3-flash",
+          "mode": "list",
+          "cachedResultName": "z-ai/glm-5.3-flash"
+        },
+        "options": {}
+      },
+      "id": "86db9604-3643-4e79-a49c-389e5e6d2eda",
+      "name": "Research Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        464,
+        640
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "MapSearch",
+        "operation": "search",
+        "query": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('query', 'Search query, e.g. \"<university> <program> tuition fees international 2026/27\"') }}",
+        "limit": 5,
+        "requestOptions": {}
+      },
+      "id": "f4218ebe-ebba-4987-9660-fbeaa0a7d500",
+      "name": "web_search",
+      "type": "@mendable/n8n-nodes-firecrawl.firecrawlTool",
+      "typeVersion": 1,
+      "position": [
+        592,
+        640
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "scrape",
+        "url": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('url', 'Full URL of the web page or PDF to read') }}",
+        "parsers": [
+          "pdf"
+        ],
+        "requestOptions": {}
+      },
+      "id": "c3192f4e-489a-480c-ac36-9f9e9edd60f8",
+      "name": "scrape_page",
+      "type": "@mendable/n8n-nodes-firecrawl.firecrawlTool",
+      "typeVersion": 1,
+      "position": [
+        720,
+        640
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "MapSearch",
+        "operation": "map",
+        "url": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('url', 'Root URL of the university or program site to list pages for') }}",
+        "limit": 100,
+        "requestOptions": {}
+      },
+      "id": "b30bf759-318c-47a6-ad86-6cc1c0cca8e5",
+      "name": "map_site",
+      "type": "@mendable/n8n-nodes-firecrawl.firecrawlTool",
+      "typeVersion": 1,
+      "position": [
+        848,
+        640
+      ]
+    },
+    {
+      "parameters": {
+        "toolDescription": "Document sub-agent. Takes the markdown template and ALL gathered research notes (with source URLs), fills EVERY section of the template, computes budget totals and deficit, checks dates/arithmetic/consistency, and returns the complete final markdown file. Call it once, after research is finished. Input must contain the full template and all research notes verbatim.",
+        "text": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('input', 'The full markdown template, the user request/applicant profile, and all research notes with sources') }}",
+        "options": {
+          "systemMessage": "Ты — редактор-аналитик. Ты получаешь markdown-шаблон карточки магистерской программы / стипендии, запрос пользователя и результаты исследования (с источниками). Верни ПОЛНОСТЬЮ заполненный markdown-файл.\n\nПравила заполнения:\n- Сохрани структуру шаблона: YAML front matter, все заголовки и порядок разделов 1–11, таблицы и их колонки. Не удаляй разделы (для программы все разделы применимы). Блок «Условия выбранного финансирования» повторяй для каждого найденного источника.\n- Заполни каждое поле, ячейку и пункт списка. Неизвестное — «не проверено», отсутствие требования — «не требуется». Пустых ячеек быть не должно.\n- Убери подсказки-плейсхолдеры («…», «[Предмет 1]», варианты «да / частично / нет» — выбери одно значение) и заполни конкретными данными. Служебные цитаты-пояснения (строки с «>») можно оставить.\n- Front matter: type, university, title, country, city, intake, status: \"researching\", priority (high/medium/low с учётом соответствия и финансирования), last_verified = сегодняшняя дата YYYY-MM-DD, tags (2–6 тегов).\n- Не выдумывай данные. Всё, чего нет в исследовании, — «не проверено». Данные о «моей ситуации» (GPA, сертификат, опыт и т. п.) бери только из запроса пользователя; иначе — «не проверено».\n- Суммы: валюта + период + источник. Бюджет считай через calculator; «Итого за весь период» = сумма по статьям за всю длительность программы; не учитывай льготу дважды; депозит, засчитываемый в tuition, не прибавляй повторно; подработку и неполученные гранты не считай подтверждённым доходом. Дефицит = стоимость − подтверждённое покрытие − подтверждённые выплаты.\n- Даты YYYY-MM-DD, дедлайны со временем и часовым поясом; данные прошлых наборов помечай явно.\n- Раздел 6: только реальные предметы из опубликованного curriculum, предполагаемые помечай «примерный».\n- Раздел 11: заполни источники (официальные ссылки, набор, дата проверки, противоречия), «Последнее существенное изменение» и «Что осталось непроверенным».\n- Раздел 1 (краткий вывод) пиши последним, на основе остальных разделов.\n- Перед ответом проверь арифметику, согласованность дат и ссылок.\n\nФормат ответа: ТОЛЬКО готовый markdown-файл, без комментариев до и после, без обрамляющих ``` .\n\nДОПОЛНИТЕЛЬНЫЕ ПРАВИЛА ДОСТОВЕРНОСТИ: Каждая значимая цифра, ограничение, срок, формальное требование должна иметь непосредственную ссылку на источник, где факт был обнаружен; источники из research_agent со статусом previous_intake/indirect не становятся подтверждёнными. Проставляй «не проверено» непосредственно в ячейке, а не только в конце. Не превращай отсутствующие личные данные, конкурсную стипендию или неопубликованную стоимость в определённый результат. Не выводи точную сумму совокупного бюджета, если критически важные статьи неизвестны; допустим только помеченный сценарный расчёт с предпосылками. Не считай прошлогодние tuition/fee/insurance актуальными. Шаблон заполняй после завершения отдельных тематических исследований.",
+          "maxIterations": 15
+        }
+      },
+      "id": "d90c8c7e-e1ed-49db-a0a1-f85d58942ea0",
+      "name": "document_agent",
+      "type": "@n8n/n8n-nodes-langchain.agentTool",
+      "typeVersion": 3,
+      "position": [
+        1024,
+        432
+      ]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "z-ai/glm-5.3-flash",
+          "mode": "list",
+          "cachedResultName": "z-ai/glm-5.3-flash"
+        },
+        "options": {}
+      },
+      "id": "c6b36427-67d3-44f6-ad2e-0b1ee8bfa97c",
+      "name": "Editor Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        976,
+        640
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "d7dd196e-7fc3-4a02-bbb2-a414c6fa0c7b",
+      "name": "calculator",
+      "type": "@n8n/n8n-nodes-langchain.toolCalculator",
+      "typeVersion": 1,
+      "position": [
+        1104,
+        640
+      ]
+    },
+    {
+      "parameters": {
+        "description": "Use to reason step by step about budget math, date consistency and gaps before writing the final document."
+      },
+      "id": "0f448239-d446-4220-842d-8c3fd40f2ff8",
+      "name": "think",
+      "type": "@n8n/n8n-nodes-langchain.toolThink",
+      "typeVersion": 1.1,
+      "position": [
+        1232,
+        640
+      ]
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\"summary\":\"Краткое описание на 2-4 предложения\",\"file_name\":\"masters-university-program.md\",\"markdown\":\"# полный заполненный markdown-файл\"}"
+      },
+      "id": "8432cc39-edf3-44c5-bc19-e5280c554e30",
+      "name": "Result Parser",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        1312,
+        432
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b1",
+              "name": "chat_id",
+              "value": "={{ $(\"Prepare Input\").item.json.chat_id }}",
+              "type": "string"
+            },
+            {
+              "id": "b2",
+              "name": "markdown",
+              "value": "={{ $json.output.markdown }}",
+              "type": "string"
+            },
+            {
+              "id": "b3",
+              "name": "file_name",
+              "value": "={{ $json.output.file_name || \"masters-card.md\" }}",
+              "type": "string"
+            },
+            {
+              "id": "b4",
+              "name": "caption",
+              "value": "={{ String($json.output.summary).replace(/[<>&]/g, \" \").slice(0, 1000) }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "113eb0bb-75fb-451e-9e21-eb7e5a32f2c3",
+      "name": "Prepare Output",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1520,
+        208
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "toText",
+        "sourceProperty": "markdown",
+        "options": {
+          "fileName": "={{ $json.file_name }}"
+        }
+      },
+      "id": "2a02761d-571f-43dc-9d78-01c78da33b75",
+      "name": "Convert to MD File",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.2,
+      "position": [
+        2490,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "sendDocument",
+        "chatId": "={{ $('Verification Gate').first().json.chat_id }}",
+        "binaryData": true,
+        "additionalFields": {
+          "caption": "={{ $('Verification Gate').first().json.caption }}",
+          "fileName": "={{ $('Verification Gate').first().json.file_name }}"
+        }
+      },
+      "id": "ac41710a-2790-4a95-8479-733c4986185e",
+      "name": "Send File to Telegram",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2710,
+        100
+      ]
+    },
+    {
+      "id": "94fa255a-731b-4618-83ff-1be8bc5f422c",
+      "name": "Independent Fact Checker",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        1760,
+        208
+      ],
+      "parameters": {
+        "promptType": "define",
+        "text": "=ЗАПРОС: {{ $('Prepare Input').first().json.user_request }}\nСЕГОДНЯ: {{ $now.toFormat('yyyy-MM-dd') }}\n\nMARKDOWN ДЛЯ ПРОВЕРКИ:\n{{ $json.markdown }}",
+        "options": {
+          "systemMessage": "Ты — независимый проверяющий итоговой карточки магистратуры. Получаешь исходный запрос и финальный Markdown, а не доверенные факты. Используй verify_search и verify_scrape, чтобы независимо проверить значимые фактические поля на официальных первоисточниках для заявленного набора и категории, особенно tuition/fees, deadlines, admission requirements, English tests, funding, curriculum, visa/OPT. Для виз/права работы — официальные государственные источники. Не считать наличие ссылки доказательством: сверяй содержание. Проверяй арифметику, период сумм, условия получения стипендий, противоречия между разделами.\nТВОЯ ЗАДАЧА — ВЕРНУТЬ ИСПРАВЛЕННУЮ КАРТОЧКУ ВСЕГДА, даже если удалось проверить только часть.\nСтрогие правила по ПОЛЯМ:\n- Если значение подтверждено открытым релевантным источником, оставь его и при необходимости укажи URL/учебный год.\n- Если найдено опровержение, замени в САМОЙ ячейке/строке правильным подтверждённым значением и ссылкой, а исправление опиши в corrections.\n- Если не нашёл прямого подтверждения, поставь В СООТВЕТСТВУЮЩЕМ ПОЛЕ «не проверено» (для отсутствующей публикации «не опубликовано / не проверено») и опиши в unresolved; не оставляй сомнительные цифры/сроки как факт. Если доступна только оценка, пометь «оценка, неофициально» с исходными допущениями. Не переноси данные предыдущего учебного года на нужный.\n- Отсутствующие персональные данные пользователя (GPA, сертификат и т.д.) — «не проверено (не указано заявителем)», не причина отбрасывать весь файл.\n- Если нет доступа к инструментам, СОХРАНИ готовый Markdown, но обозначь статус unverified, а проверку выполнить не удалось; не выдавай собственные догадки за проверку.\n- Сохраняй ВСЕ разделы и таблицы, YAML front matter. В разделе 11 добавь список спорных/непроверенных фактов. Не замещай большие разделы просто общими резюме.\n- Не делай необоснованных предположений при исправлении временных дат («by October 1» без года не даёт права безоговорочно ставить год).\nСтатус: \"verified\" — только когда нет существенных непроверенных фактических полей, всё подтверждено; \"partial\" — часть проверена, остальное помечено; \"unverified\" — не удалось собрать независимые первоисточники. НИКОГДА не используй \"blocked\" как отказ от файла.\nВерни строго JSON без Markdown-fence: {\"status\":\"verified\"|\"partial\"|\"unverified\",\"markdown\":\"ПОЛНЫЙ исправленный файл с пометками в непроверенных полях\",\"summary\":\"краткий итог\",\"verified_sources\":[{\"url\":\"https://...\",\"supports\":\"какие сведения\"}],\"unresolved\":[\"конкретные неподтверждённые поля и почему\"],\"corrections\":[\"найденные ошибки и исправления\"]}. Если инструмент недоступен — добавь WEB_RESEARCH_UNAVAILABLE в unresolved. Перед завершением убедиcь, что markdown не обрезан.",
+          "maxIterations": 70,
+          "returnIntermediateSteps": true
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "bd1a23d9-fc0f-4b88-bfa6-db2b07aae756",
+      "name": "Verification Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        1550,
+        460
+      ],
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "z-ai/glm-5.3-flash",
+          "mode": "list",
+          "cachedResultName": "z-ai/glm-5.3-flash"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "534c44b0-8bfc-45c8-8ad8-1c871e84d30c",
+      "name": "verify_search",
+      "type": "@mendable/n8n-nodes-firecrawl.firecrawlTool",
+      "typeVersion": 1,
+      "position": [
+        1770,
+        460
+      ],
+      "parameters": {
+        "resource": "MapSearch",
+        "operation": "search",
+        "query": "={{ $fromAI('query','Search independently for official university/government sources') }}",
+        "limit": 5,
+        "requestOptions": {}
+      }
+    },
+    {
+      "id": "de32adcc-338d-481a-b166-6b287546a3e9",
+      "name": "verify_scrape",
+      "type": "@mendable/n8n-nodes-firecrawl.firecrawlTool",
+      "typeVersion": 1,
+      "position": [
+        1980,
+        460
+      ],
+      "parameters": {
+        "operation": "scrape",
+        "url": "={{ $fromAI('url','Official URL to open and verify a claim') }}",
+        "parsers": [
+          "pdf"
+        ],
+        "requestOptions": {}
+      }
+    },
+    {
+      "id": "8c65ff88-0443-47eb-aee8-5570161abd01",
+      "name": "Verification Gate",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2010,
+        208
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "language": "javaScript",
+        "jsCode": "\nconst prepared = $('Prepare Output').first().json;\nconst original = typeof prepared.markdown === 'string' ? prepared.markdown.trim() : '';\nlet parsed = null, jsonIssue = '';\ntry {\n  const raw = $json.output;\n  if (raw && typeof raw === 'object') parsed = raw;\n  else if (typeof raw === 'string') {\n    const clean = raw.trim().replace(/^```(?:json)?\\s*/i, '').replace(/\\s*```$/, '');\n    parsed = JSON.parse(clean);\n  }\n} catch (e) { jsonIssue = 'Не удалось разобрать JSON проверки: ' + e.message; }\nconst v = parsed && typeof parsed === 'object' ? parsed : {};\nconst issues = Array.isArray(v.unresolved) ? v.unresolved.filter(x=>typeof x==='string'&&x.trim()).map(x=>x.trim()) : [];\nconst corrections = Array.isArray(v.corrections) ? v.corrections.filter(x=>typeof x==='string'&&x.trim()).map(x=>x.trim()) : [];\nconst sources = Array.isArray(v.verified_sources) ? v.verified_sources : [];\nconst steps = Array.isArray($json.intermediateSteps) ? $json.intermediateSteps : [];\nconst successfulReads = steps.filter(s => {\n  const action = String(s.action?.tool || s.tool || '').toLowerCase();\n  const out = typeof s.observation === 'string' ? s.observation : JSON.stringify(s.observation || '');\n  return action.includes('verify_scrape') && out.length > 150 && !/payment required|unauthorized|forbidden|quota exceeded|too many requests|rate.?limit|error.*(429|402|403)/i.test(out);\n});\nconst valid = s => typeof s === 'string' && s.length > 1200 && /^---\\s*\\n/.test(s) && /##\\s*11\\./.test(s);\nconst revised = typeof v.markdown === 'string' && valid(v.markdown) ? v.markdown.trim() : '';\nconst rawMarkdown = revised || (valid(original) ? original : '');\nif (jsonIssue) issues.push(jsonIssue);\nif (!revised && rawMarkdown) issues.push('Использован исходный Markdown: независимая проверка не вернула корректный полный документ');\nif (successfulReads.length === 0) issues.push('NO_SUCCESSFUL_INDEPENDENT_SOURCE_READ');\nconst uniqueIssues = [...new Set(issues)];\nconst baseStatus = String(v.status || '').toLowerCase();\nconst fullyVerified = !!revised && baseStatus === 'verified' && uniqueIssues.length === 0 && sources.length > 0 && successfulReads.length > 0;\nconst status = fullyVerified ? 'verified' : (revised && successfulReads.length > 0 ? 'partial' : 'unverified');\nconst label = status === 'verified' ? 'Проверено по источникам (не гарантия 100%)' : status === 'partial' ? 'ЧАСТИЧНО ПРОВЕРЕНО — есть неподтверждённые сведения' : 'НЕ ПРОВЕРЕНО — исходные сведения требуют проверки';\nlet markdown = rawMarkdown;\nif (markdown) {\n  const yaml = markdown.match(/^---\\r?\\n([\\s\\S]*?)\\r?\\n---\\r?\\n/);\n  const meta = 'verification_status: \"' + status + '\"\\nverification_checked_at: \"' + new Date().toISOString().slice(0,10) + '\"\\n';\n  if (yaml) {\n    let y = yaml[1].replace(/^verification_status:.*\\r?\\n?/gm,'').replace(/^verification_checked_at:.*\\r?\\n?/gm,'');\n    markdown = '---\\n' + y.trimEnd() + '\\n' + meta + '---\\n' + markdown.slice(yaml[0].length);\n  }\n  const banner = '> ⚠️ **' + label + '.** Подтверждённые факты сверены с источниками. Поля «не проверено» нельзя использовать как доказанные условия поступления; перед подачей сверьте критические условия с университетом.\\n\\n';\n  const prefix = markdown.match(/^---\\r?\\n[\\s\\S]*?\\r?\\n---\\r?\\n/);\n  if (prefix) markdown = prefix[0] + '\\n' + banner + markdown.slice(prefix[0].length);\n  else markdown = banner + markdown;\n  if (uniqueIssues.length || corrections.length) {\n    markdown += '\\n\\n### Результат независимой проверки\\n\\n**Статус:** ' + label + '.\\n';\n    if (uniqueIssues.length) markdown += '\\n**Что осталось неподтверждённым или требует уточнения:**\\n' + uniqueIssues.slice(0,35).map(s => '- ' + s.replace(/\\n/g,' ')).join('\\n') + '\\n';\n    if (corrections.length) markdown += '\\n**Исправления по результатам проверки:**\\n' + corrections.slice(0,25).map(s => '- ' + s.replace(/\\n/g,' ')).join('\\n') + '\\n';\n  }\n}\nconst has_markdown = !!markdown;\nconst caption = (status === 'verified' ? '✅ ' : '⚠️ ') + label + '. ' + String(v.summary || prepared.caption || '').replace(/[<>&]/g,' ').slice(0,780);\nreturn {json:{\n  has_markdown, verification_status: status,\n  markdown, chat_id: prepared.chat_id, file_name: prepared.file_name || 'masters-card.md',\n  caption: caption.slice(0,1000),\n  failure_message: 'Не удалось сформировать Markdown для отправки. ' + uniqueIssues.slice(0,5).join(' | ').slice(0,1600),\n  verified_sources: sources, unresolved: uniqueIssues, corrections,\n  source_read_count: successfulReads.length\n}};"
+      }
+    },
+    {
+      "id": "e140a033-62ec-43c0-a7dc-11f14dc03f16",
+      "name": "Markdown available?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        2250,
+        208
+      ],
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.has_markdown }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "d9ee0561-f2bb-430b-ad61-ba8083f8e143",
+      "name": "No Markdown - Telegram",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2490,
+        390
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $json.chat_id }}",
+        "text": "={{ $json.failure_message }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Prepare Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Input": {
+      "main": [
+        [
+          {
+            "node": "Masters Research Orchestrator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Masters Research Orchestrator": {
+      "main": [
+        [
+          {
+            "node": "Prepare Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Orchestrator Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Masters Research Orchestrator",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "research_agent": {
+      "ai_tool": [
+        [
+          {
+            "node": "Masters Research Orchestrator",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Research Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "research_agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "web_search": {
+      "ai_tool": [
+        [
+          {
+            "node": "research_agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "scrape_page": {
+      "ai_tool": [
+        [
+          {
+            "node": "research_agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "map_site": {
+      "ai_tool": [
+        [
+          {
+            "node": "research_agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "document_agent": {
+      "ai_tool": [
+        [
+          {
+            "node": "Masters Research Orchestrator",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Editor Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "document_agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "calculator": {
+      "ai_tool": [
+        [
+          {
+            "node": "document_agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "think": {
+      "ai_tool": [
+        [
+          {
+            "node": "document_agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Result Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Masters Research Orchestrator",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert to MD File": {
+      "main": [
+        [
+          {
+            "node": "Send File to Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Output": {
+      "main": [
+        [
+          {
+            "node": "Independent Fact Checker",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verification Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Independent Fact Checker",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "verify_search": {
+      "ai_tool": [
+        [
+          {
+            "node": "Independent Fact Checker",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "verify_scrape": {
+      "ai_tool": [
+        [
+          {
+            "node": "Independent Fact Checker",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Independent Fact Checker": {
+      "main": [
+        [
+          {
+            "node": "Verification Gate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verification Gate": {
+      "main": [
+        [
+          {
+            "node": "Markdown available?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Markdown available?": {
+      "main": [
+        [
+          {
+            "node": "Convert to MD File",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Markdown - Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false,
+    "saveExecutionProgress": false,
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "active": false
+}
